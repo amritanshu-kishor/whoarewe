@@ -46,12 +46,12 @@ export function AboutSection() {
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.45fr] lg:gap-20">
           {/* Left sticky editorial anchor */}
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <p className="about-reveal font-mono-tech text-[11px] uppercase tracking-[0.24em] text-[#9297a3]">
-              {siteConfig.about.eyebrow}
+            <p className="about-reveal font-mono-tech text-xs text-[#9297a3]">
+              About
             </p>
             <h2
               id="about-heading"
-              className="about-reveal font-display mt-5 text-3xl font-bold leading-[1.06] tracking-tight text-white sm:text-4xl lg:text-5xl"
+              className="about-reveal font-display mt-4 text-3xl font-bold leading-[1.06] tracking-tight text-white sm:text-4xl lg:text-5xl"
             >
               {siteConfig.about.lead}
             </h2>
@@ -60,16 +60,14 @@ export function AboutSection() {
 
           {/* Right editorial narrative blocks */}
           <div className="space-y-16 md:space-y-20">
-            {siteConfig.about.statements.map((item, idx) => (
+            {siteConfig.about.statements.map((item) => (
               <article
                 key={item.label}
                 className="about-reveal group border-t border-white/[0.08] pt-8 transition-colors hover:border-white/25"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#b6ccd8]">
-                    0{idx + 1} // {item.label}
-                  </span>
-                </div>
+                <span className="font-mono-tech text-xs text-[#b6ccd8]">
+                  {item.label}
+                </span>
                 <h3 className="font-display mt-4 text-xl font-semibold leading-snug text-white md:text-2xl">
                   {item.heading}
                 </h3>

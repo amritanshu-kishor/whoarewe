@@ -54,8 +54,8 @@ function ProjectVisualPreview({ project }: { project: ProjectRecord }) {
         </svg>
       )}
 
-      <div className="absolute left-5 top-4 flex items-center gap-2">
-        <span className="font-mono-tech rounded-sm border border-white/10 bg-[#030305]/80 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-[#9297a3]">
+      <div className="absolute left-5 top-4">
+        <span className="font-mono-tech text-[11px] text-[#9297a3]">
           {project.recordStatus}
         </span>
       </div>
@@ -72,9 +72,9 @@ export function ProjectsSection() {
     >
       <div className="mx-auto max-w-[1360px]">
         <SectionHeader
-          eyebrow="04 / SELECTED PROJECTS"
+          eyebrow="Selected Projects"
           title="System blueprints & architectural proof."
-          subtitle="Select any system to open its full engineering narrative—from problem statement and architecture to implementation."
+          subtitle="Select any system to open its full engineering narrative."
         />
 
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -82,7 +82,7 @@ export function ProjectsSection() {
             <Link
               key={project.slug}
               href={`/projects/${project.slug}`}
-              className="iridescent-border group flex flex-col justify-between overflow-hidden rounded-sm bg-[#09090d] transition-transform duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50"
+              className="iridescent-border group flex flex-col justify-between overflow-hidden rounded-lg bg-[#09090d] transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50"
             >
               <div>
                 <ProjectVisualPreview project={project} />

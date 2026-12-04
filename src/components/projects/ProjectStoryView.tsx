@@ -45,17 +45,18 @@ export function ProjectStoryView({ project, nextProject }: ProjectStoryViewProps
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <span
-              className="font-mono-tech rounded-sm border px-3 py-1 text-[10px] uppercase tracking-[0.2em]"
-              style={{ borderColor: `${project.accentHex}44`, color: project.accentHex }}
+              className="font-mono-tech text-xs"
+              style={{ color: project.accentHex }}
             >
               {project.recordStatus}
             </span>
-            <span className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#9297a3]">
+            <span className="text-[#5a5f6b]">·</span>
+            <span className="font-mono-tech text-xs text-[#9297a3]">
               {project.category}
             </span>
             {project.year ? (
               <span className="font-mono-tech text-xs text-[#5a5f6b]">
-                / {project.year}
+                · {project.year}
               </span>
             ) : null}
           </div>
@@ -76,11 +77,11 @@ export function ProjectStoryView({ project, nextProject }: ProjectStoryViewProps
             {project.shortDescription}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="font-mono-tech rounded-sm border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-[#d4d9e2]"
+                className="font-mono-tech text-xs text-[#9297a3]"
               >
                 {tag}
               </span>
@@ -122,7 +123,7 @@ export function ProjectStoryView({ project, nextProject }: ProjectStoryViewProps
         </section>
 
         {/* 4. Our Approach + 5. Proposed Solution */}
-        <section className="grid gap-8 rounded-sm border border-white/[0.08] bg-[#09090d] p-8 md:grid-cols-2 md:p-12">
+        <section className="grid gap-8 rounded-lg border border-white/[0.08] bg-[#09090d] p-8 md:grid-cols-2 md:p-12">
           <div>
             <span
               className="font-mono-tech text-[10px] uppercase tracking-[0.22em]"
@@ -177,7 +178,7 @@ export function ProjectStoryView({ project, nextProject }: ProjectStoryViewProps
                     key={layer.layer}
                     type="button"
                     onClick={() => setSelectedLayerIdx(idx)}
-                    className={`flex w-full items-center justify-between rounded-sm border p-4 text-left transition-colors ${
+                    className={`flex w-full items-center justify-between rounded-lg border p-4 text-left transition-colors ${
                       active
                         ? "border-white/40 bg-[#0e0f14] text-white"
                         : "border-white/[0.08] bg-[#07080b] text-[#9297a3] hover:border-white/25 hover:text-white"
@@ -202,7 +203,7 @@ export function ProjectStoryView({ project, nextProject }: ProjectStoryViewProps
               })}
             </div>
 
-            <div className="flex flex-col justify-between rounded-sm border border-white/[0.08] bg-[#09090d] p-8">
+            <div className="flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#09090d] p-8">
               <div>
                 <span
                   className="font-mono-tech text-[11px] uppercase tracking-[0.22em]"
@@ -259,16 +260,16 @@ export function ProjectStoryView({ project, nextProject }: ProjectStoryViewProps
               {project.story.technologyStack.map((group) => (
                 <div
                   key={group.group}
-                  className="rounded-sm border border-white/[0.08] bg-[#09090d] p-5"
+                  className="border-t border-white/[0.08] pt-5"
                 >
-                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#9297a3]">
+                  <p className="font-mono-tech text-xs text-[#9297a3]">
                     {group.group}
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                     {group.items.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-sm border border-white/10 bg-[#030305] px-3 py-1 text-xs text-white"
+                        className="text-sm text-white"
                       >
                         {tech}
                       </span>
@@ -295,7 +296,7 @@ export function ProjectStoryView({ project, nextProject }: ProjectStoryViewProps
                 key={demo.title}
                 type="button"
                 onClick={() => setActiveDemoIdx(idx)}
-                className={`rounded-sm border px-4 py-2 text-xs tracking-wide transition-colors ${
+                className={`rounded-md border px-4 py-2 text-xs tracking-wide transition-colors ${
                   idx === activeDemoIdx
                     ? "border-white bg-white text-black"
                     : "border-white/15 text-[#9297a3] hover:border-white/35 hover:text-white"
@@ -306,7 +307,7 @@ export function ProjectStoryView({ project, nextProject }: ProjectStoryViewProps
             ))}
           </div>
 
-          <div className="mt-5 rounded-sm border border-white/[0.08] bg-[#07080c] p-8 md:p-12">
+          <div className="mt-5 rounded-lg border border-white/[0.08] bg-[#07080c] p-8 md:p-12">
             <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-center">
               <div>
                 <h3 className="font-display text-xl font-bold text-white">
@@ -323,7 +324,7 @@ export function ProjectStoryView({ project, nextProject }: ProjectStoryViewProps
               {project.story.systemArchitecture.layers.map((l, i) => (
                 <div
                   key={l.layer}
-                  className="rounded-sm border border-white/[0.08] bg-[#030305] p-4"
+                  className="rounded-md border border-white/[0.08] bg-[#030305] p-4"
                 >
                   <span
                     className="font-mono-tech text-[10px]"
@@ -340,7 +341,7 @@ export function ProjectStoryView({ project, nextProject }: ProjectStoryViewProps
         </section>
 
         {/* 10. Results and Learnings (only populated when supplied) */}
-        <section className="rounded-sm border border-white/[0.08] bg-[#09090d] p-8 md:p-10">
+        <section className="rounded-lg border border-white/[0.08] bg-[#09090d] p-8 md:p-10">
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#5a5f6b]">
             10 // Results & Learnings
           </span>

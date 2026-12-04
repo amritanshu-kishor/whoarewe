@@ -8,7 +8,7 @@ import { SectionHeader } from "@/components/layout/SectionHeader";
 
 function CapabilityVisualizer({ mode }: { mode: CapabilityItem["visualMode"] }) {
   return (
-    <div className="relative flex h-64 w-full items-center justify-center overflow-hidden rounded-sm border border-white/[0.08] bg-[#07080c] md:h-72">
+    <div className="relative flex h-64 w-full items-center justify-center overflow-hidden rounded-lg border border-white/[0.08] bg-[#07080c] md:h-72">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(182,204,216,0.09),transparent_65%)]"
@@ -144,10 +144,6 @@ function CapabilityVisualizer({ mode }: { mode: CapabilityItem["visualMode"] }) 
           ))}
         </svg>
       )}
-
-      <span className="font-mono-tech absolute bottom-3 right-4 text-[10px] uppercase tracking-[0.2em] text-[#5a5f6b]">
-        MODE // {mode}
-      </span>
     </div>
   );
 }
@@ -165,7 +161,7 @@ export function CapabilitiesSection() {
     >
       <div className="mx-auto max-w-[1360px]">
         <SectionHeader
-          eyebrow="03 / WHAT WE DO"
+          eyebrow="Capabilities"
           title="Engineering capabilities built for operational leverage."
           subtitle="Six core disciplines spanning applied AI, resilient infrastructure, and experimental software."
         />
@@ -205,8 +201,8 @@ export function CapabilitiesSection() {
                   </div>
                   <span
                     aria-hidden="true"
-                    className={`mt-1 h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
-                      isSelected ? "scale-100 bg-white" : "scale-75 bg-white/15"
+                    className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-[2px] transition-colors ${
+                      isSelected ? "bg-white" : "bg-white/15"
                     }`}
                   />
                 </button>
@@ -215,13 +211,13 @@ export function CapabilitiesSection() {
           </div>
 
           {/* Active capability detail stage */}
-          <div className="iridescent-border flex flex-col justify-between rounded-sm bg-[#09090d] p-6 md:p-8">
+          <div className="iridescent-border flex flex-col justify-between rounded-lg bg-[#09090d] p-6 md:p-8">
             <div>
               <CapabilityVisualizer mode={activeItem.visualMode} />
 
               <div className="mt-8">
-                <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#b6ccd8]">
-                  Capability {activeItem.index}
+                <span className="font-mono-tech text-xs text-[#b6ccd8]">
+                  {activeItem.index}
                 </span>
                 <h3 className="font-display mt-2 text-2xl font-bold text-white">
                   {activeItem.title}

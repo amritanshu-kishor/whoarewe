@@ -72,8 +72,8 @@ export function ContactSection() {
           {/* Left editorial CTA */}
           <div className="flex flex-col justify-between">
             <div>
-              <p className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-[#9297a3]">
-                08 / CONTACT
+              <p className="font-mono-tech text-xs text-[#9297a3]">
+                Contact
               </p>
               <h2
                 id="contact-heading"
@@ -102,7 +102,7 @@ export function ContactSection() {
           </div>
 
           {/* Right validated form */}
-          <div className="iridescent-border rounded-sm bg-[#09090d] p-6 md:p-10">
+          <div className="iridescent-border rounded-lg bg-[#09090d] p-6 md:p-10">
             {submitted ? (
               <div className="flex min-h-[360px] flex-col items-start justify-center">
                 <CheckCircle2 className="h-8 w-8 text-[#b6ccd8]" />
@@ -139,7 +139,7 @@ export function ContactSection() {
                           key={type.id}
                           type="button"
                           onClick={() => setForm((f) => ({ ...f, enquiryType: type.id }))}
-                          className={`rounded-sm border px-3.5 py-2 text-xs tracking-wide transition-colors ${
+                          className={`rounded-md border px-3.5 py-2 text-xs tracking-wide transition-colors ${
                             active
                               ? "border-white bg-white text-black"
                               : "border-white/15 bg-transparent text-[#9297a3] hover:border-white/35 hover:text-white"
@@ -167,7 +167,7 @@ export function ContactSection() {
                       onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                       placeholder="Your name"
                       aria-invalid={Boolean(errors.name)}
-                      className="mt-2 w-full rounded-sm border border-white/15 bg-[#030305] px-4 py-3 text-sm text-white placeholder-[#5a5f6b] transition-colors focus:border-white/50 focus:outline-none"
+                      className="mt-2 w-full rounded-md border border-white/15 bg-[#030305] px-4 py-3 text-sm text-white placeholder-[#5a5f6b] transition-colors focus:border-white/50 focus:outline-none"
                     />
                     {errors.name ? (
                       <p className="mt-1.5 text-xs text-[#dfd4c8]">{errors.name}</p>
@@ -188,7 +188,7 @@ export function ContactSection() {
                       onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                       placeholder="you@company.com"
                       aria-invalid={Boolean(errors.email)}
-                      className="mt-2 w-full rounded-sm border border-white/15 bg-[#030305] px-4 py-3 text-sm text-white placeholder-[#5a5f6b] transition-colors focus:border-white/50 focus:outline-none"
+                      className="mt-2 w-full rounded-md border border-white/15 bg-[#030305] px-4 py-3 text-sm text-white placeholder-[#5a5f6b] transition-colors focus:border-white/50 focus:outline-none"
                     />
                     {errors.email ? (
                       <p className="mt-1.5 text-xs text-[#dfd4c8]">{errors.email}</p>
@@ -219,7 +219,7 @@ export function ContactSection() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-sm bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-black transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-md bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-black transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:w-auto"
                 >
                   Submit Brief
                   <Send className="h-3.5 w-3.5" />

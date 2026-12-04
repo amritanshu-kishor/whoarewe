@@ -20,10 +20,10 @@ export function SectionHeader({
       }
     >
       <div>
-        <p className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-[#9297a3]">
+        <p className="font-mono-tech text-xs text-[#9297a3]">
           {eyebrow}
         </p>
-        <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+        <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
           {title}
         </h2>
       </div>

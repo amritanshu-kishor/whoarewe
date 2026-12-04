@@ -16,7 +16,7 @@ export function ApproachSection() {
     >
       <div className="mx-auto max-w-[1360px]">
         <SectionHeader
-          eyebrow="05 / OUR APPROACH"
+          eyebrow="Approach"
           title="Disciplined engineering from ambiguity to scale."
           subtitle="Five sequential phases designed to eliminate architectural guesswork before production deployment."
         />
@@ -31,9 +31,9 @@ export function ApproachSection() {
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-pressed={active}
-                className={`group flex flex-col justify-between rounded-sm border p-5 text-left transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${
+                className={`group flex flex-col justify-between rounded-lg border p-5 text-left transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${
                   active
-                    ? "border-white/40 bg-[#0e0f14] text-white"
+                    ? "border-white/35 bg-[#0e0f14] text-white"
                     : "border-white/[0.08] bg-[#07080b] text-[#9297a3] hover:border-white/20 hover:text-white"
                 }`}
               >
@@ -46,7 +46,7 @@ export function ApproachSection() {
                     {step.number}
                   </span>
                   <span
-                    className={`h-1.5 w-1.5 rounded-full transition-colors ${
+                    className={`h-1.5 w-1.5 rounded-[2px] transition-colors ${
                       active ? "bg-white" : "bg-white/15"
                     }`}
                   />
@@ -65,10 +65,10 @@ export function ApproachSection() {
         </div>
 
         {/* Selected phase detail panel */}
-        <div className="mt-6 grid gap-8 rounded-sm border border-white/[0.08] bg-[#09090d] p-6 md:grid-cols-[1.4fr_1fr] md:p-10">
+        <div className="mt-6 grid gap-8 rounded-lg border border-white/[0.08] bg-[#09090d] p-6 md:grid-cols-[1.4fr_1fr] md:p-10">
           <div>
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#b6ccd8]">
-              Phase {currentStep.number} // {currentStep.title}
+            <span className="font-mono-tech text-xs text-[#b6ccd8]">
+              {currentStep.number} · {currentStep.title}
             </span>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#d4d9e2] md:text-lg">
               {currentStep.detail}

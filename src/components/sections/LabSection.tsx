@@ -15,9 +15,9 @@ export function LabSection() {
     >
       <div className="mx-auto max-w-[1360px]">
         <SectionHeader
-          eyebrow="07 / THE LAB"
+          eyebrow="The Lab"
           title="Experimental engineering & active research."
-          subtitle="A dedicated sandbox for proofs of concept, spatial interfaces, and emerging systems—kept strictly separate from production client deliverables."
+          subtitle="Proofs of concept, spatial interfaces, and emerging systems—kept separate from production deliverables."
         />
 
         <div className="mt-14 divide-y divide-white/[0.08] border-y border-white/[0.08]">
@@ -41,11 +41,11 @@ export function LabSection() {
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <span className="font-mono-tech rounded-sm border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-[#9297a3]">
+                    <span className="font-mono-tech text-xs text-[#9297a3]">
                       {exp.status}
                     </span>
                     <span className="font-mono-tech text-xs text-[#5a5f6b]">
-                      {isOpen ? "[ − ]" : "[ + ]"}
+                      {isOpen ? "−" : "+"}
                     </span>
                   </div>
                 </button>

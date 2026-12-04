@@ -184,29 +184,20 @@ export function HeroSection() {
         <div
           ref={morphLabelRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute inset-x-0 bottom-20 z-20 flex flex-col items-center px-6 text-center transition-opacity duration-300"
+          className="pointer-events-none absolute inset-x-0 bottom-16 z-20 flex flex-col items-center px-6 text-center transition-opacity duration-300"
         >
-          <span className="font-mono-tech text-[11px] uppercase tracking-[0.26em] text-[#b6ccd8]">
-            System Identity // Formed
-          </span>
-          <p className="mt-2 max-w-md text-xs text-[#9297a3]">
+          <p className="max-w-md text-xs text-[#9297a3]">
             Intelligence, architecture, and execution unified into a single engineering practice.
           </p>
         </div>
 
-        {/* Bottom Scroll Indicator & Live Morph Telemetry */}
+        {/* Bottom Scroll Indicator */}
         <div
           ref={scrollHintRef}
-          className="pointer-events-none absolute inset-x-0 bottom-7 z-20 flex items-center justify-between px-6 md:px-12"
+          className="pointer-events-none absolute inset-x-0 bottom-7 z-20 flex items-center justify-center px-6 md:px-12"
         >
-          <span className="font-mono-tech hidden text-[10px] tracking-[0.22em] text-[#5a5f6b] sm:inline">
-            GPU PARTICLE ENGINE // {particleCount.toLocaleString()} PTS
-          </span>
-          <span className="font-mono-tech mx-auto text-[11px] tracking-[0.26em] text-[#9297a3] sm:mx-0">
+          <span className="font-mono-tech text-[11px] tracking-[0.22em] text-[#9297a3]">
             {siteConfig.hero.scrollLabel}
-          </span>
-          <span className="font-mono-tech hidden text-[10px] tracking-[0.22em] text-[#5a5f6b] sm:inline">
-            MORPH {String(morphPercent).padStart(3, "0")}%
           </span>
         </div>
       </div>

@@ -10,7 +10,7 @@ export function TechnologySection() {
     >
       <div className="mx-auto max-w-[1360px]">
         <SectionHeader
-          eyebrow="06 / TECHNOLOGY & ENGINEERING"
+          eyebrow="Technology & Engineering"
           title="Chosen for what it enables, not for trends."
           subtitle="We select architectures and tools based on latency budgets, type safety, observability, and long-term maintainability."
         />
@@ -19,17 +19,12 @@ export function TechnologySection() {
           {siteConfig.technologies.map((tech) => (
             <div
               key={tech.id}
-              className="rounded-sm border border-white/[0.08] bg-[#09090d] p-7 md:p-8"
+              className="rounded-lg border border-white/[0.08] bg-[#09090d] p-7 md:p-8"
             >
-              <div className="flex items-baseline justify-between border-b border-white/[0.08] pb-5">
-                <div>
-                  <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#5a5f6b]">
-                    {tech.index} // DOMAIN
-                  </span>
-                  <h3 className="font-display mt-2 text-2xl font-bold text-white">
-                    {tech.domain}
-                  </h3>
-                </div>
+              <div className="border-b border-white/[0.08] pb-5">
+                <h3 className="font-display text-2xl font-bold text-white">
+                  {tech.domain}
+                </h3>
               </div>
 
               <p className="mt-5 text-sm leading-relaxed text-[#9297a3]">

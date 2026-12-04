@@ -2,16 +2,28 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ArrowUpRight, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { VenomButton } from "@/components/ui/VenomButton";
+import { Dock, type DockItem } from "@/components/ui/Dock";
+
+const DOCK_SECTIONS: (DockItem & { sectionId: string })[] = [
+  { label: "Home", icon: "home", sectionId: "hero" },
+  { label: "About", icon: "user", sectionId: "about" },
+  { label: "Capabilities", icon: "layers", sectionId: "capabilities" },
+  { label: "Projects", icon: "folder", sectionId: "projects" },
+  { label: "Approach", icon: "compass", sectionId: "approach" },
+  { label: "Technology", icon: "cpu", sectionId: "technology" },
+  { label: "The Lab", icon: "flask", sectionId: "lab" },
+  { label: "Contact", icon: "mail", sectionId: "contact" },
+];
 
 export function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeDockIdx, setActiveDockIdx] = useState(0);
   const pathname = usePathname();
+  const router = useRouter();
   const isHome = pathname === "/";
   const { theme, toggleTheme } = useTheme();
   const isLight = theme === "light";
@@ -19,28 +31,36 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
+
+      if (!isHome) return;
+      const mid = window.scrollY + window.innerHeight * 0.4;
+      for (let i = DOCK_SECTIONS.length - 1; i >= 0; i--) {
+        const el = document.getElementById(DOCK_SECTIONS[i].sectionId);
+        if (el && el.offsetTop <= mid) {
+          setActiveDockIdx(i);
+          break;
+        }
+      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [isHome]);
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  const handleDockSelect = (index: number) => {
+    setActiveDockIdx(index);
+    const target = DOCK_SECTIONS[index];
+    if (!target) return;
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
-
-  const resolveHref = (hashHref: string) => (isHome ? hashHref : `/${hashHref}`);
+    if (isHome) {
+      const el = document.getElementById(target.sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      router.push(`/#${target.sectionId}`);
+    }
+  };
 
   return (
     <>
@@ -69,14 +89,8 @@ export function Navbar() {
             </span>
           </Link>
 
-          {/* Center descriptor (hidden on small screens, mirrors reference restraint) */}
-          <div className="hidden text-[11px] tracking-[0.16em] text-[#9297a3] lg:block">
-            {siteConfig.descriptor}
-            <span className="ml-1.5 text-[10px] text-[#5a5f6b]">/ SYSTEMS</span>
-          </div>
-
-          {/* Right actions */}
-          <div className="flex items-center gap-3 md:gap-5">
+          {/* Right action: Venom Dark/Light switcher */}
+          <div className="flex items-center">
             <VenomButton
               label={isLight ? "Dark" : "Light"}
               ariaLabel={isLight ? "Switch to dark theme" : "Switch to light theme"}
@@ -96,91 +110,45 @@ export function Navbar() {
               }}
               style={{ width: 136, height: 54 }}
             />
-
-            <Link
-              href={resolveHref("#contact")}
-              className="hidden text-xs tracking-[0.16em] text-[#9297a3] uppercase transition-colors hover:text-white sm:inline-block"
-            >
-              Start a Conversation
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setMenuOpen((prev) => !prev)}
-              aria-expanded={menuOpen}
-              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="group flex h-9 w-9 flex-col items-end justify-center gap-1.5 rounded-sm focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50"
-            >
-              {menuOpen ? (
-                <X className="h-5 w-5 text-white" />
-              ) : (
-                <>
-                  <span className="h-[1.5px] w-6 bg-white transition-all duration-300 group-hover:w-4" />
-                  <span className="h-[1.5px] w-4 bg-white/70 transition-all duration-300 group-hover:w-6 group-hover:bg-white" />
-                </>
-              )}
-            </button>
           </div>
         </div>
       </header>
 
-      {/* Fullscreen Editorial Menu Overlay */}
-      <div
-        aria-hidden={!menuOpen}
-        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#030305]/95 px-6 pb-10 pt-28 backdrop-blur-xl transition-all duration-500 md:px-16 md:pt-32 ${
-          menuOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
-        }`}
-      >
-        <nav
-          aria-label="Primary sections"
-          className="mx-auto grid w-full max-w-[1280px] gap-12 md:grid-cols-[1.4fr_1fr]"
-        >
-          <ul className="space-y-3 md:space-y-4">
-            {siteConfig.navItems.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={resolveHref(item.href)}
-                  onClick={() => setMenuOpen(false)}
-                  className="group flex items-baseline gap-5 py-1 text-white transition-colors"
-                >
-                  <span className="font-mono-tech text-xs text-[#5a5f6b] transition-colors group-hover:text-[#b6ccd8]">
-                    {item.index}
-                  </span>
-                  <span className="font-display text-3xl font-semibold tracking-tight text-white/85 transition-all duration-300 group-hover:translate-x-2 group-hover:text-white md:text-5xl">
-                    {item.label}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex flex-col justify-end border-t border-white/[0.08] pt-8 md:border-l md:border-t-0 md:pl-12 md:pt-0">
-            <p className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#5a5f6b]">
-              Operating Identity
-            </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#9297a3]">
-              {siteConfig.hero.supporting}
-            </p>
-            <div className="mt-8">
-              <Link
-                href={resolveHref("#contact")}
-                onClick={() => setMenuOpen(false)}
-                className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 text-xs uppercase tracking-[0.18em] text-white transition-colors hover:border-white hover:bg-white hover:text-black"
-              >
-                Initiate Project Enquiry
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
-        </nav>
-
-        <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6 text-xs text-[#5a5f6b]">
-          <span className="font-mono-tech tracking-wider">
-            {siteConfig.companyName} // {siteConfig.tagline}
-          </span>
-          <span className="font-mono-tech">ESC TO CLOSE</span>
+      {/* Bottom Floating Magnification Dock */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-3 z-50 flex justify-center px-3">
+        <div className="pointer-events-auto max-w-full overflow-x-auto">
+          <Dock
+            items={DOCK_SECTIONS}
+            activeIndex={isHome ? activeDockIdx : 3}
+            onChange={handleDockSelect}
+            magnify={1.32}
+            spread={2}
+            lift={7}
+            labels
+            colors={
+              isLight
+                ? {
+                    bar: "rgba(242,243,246,0.86)",
+                    border: "rgba(12,13,18,0.12)",
+                    icon: "rgba(12,13,18,0.55)",
+                    iconActive: "#0c0d12",
+                    dot: "#0c0d12",
+                    label: "#0c0d12",
+                    labelText: "#ffffff",
+                    shadow: "rgba(0,0,0,0.18)",
+                  }
+                : {
+                    bar: "rgba(16,17,22,0.72)",
+                    border: "rgba(255,255,255,0.12)",
+                    icon: "rgba(255,255,255,0.58)",
+                    iconActive: "#ffffff",
+                    dot: "#ffffff",
+                    label: "#f7f7f7",
+                    labelText: "#141413",
+                    shadow: "rgba(0,0,0,0.65)",
+                  }
+            }
+          />
         </div>
       </div>
     </>

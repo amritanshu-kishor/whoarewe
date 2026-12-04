@@ -204,7 +204,7 @@ export function HeroSection() {
         {/* Bottom Scroll Indicator */}
         <div
           ref={scrollHintRef}
-          className="pointer-events-none absolute inset-x-0 bottom-7 z-20 flex items-center justify-center px-6 md:px-12"
+          className="pointer-events-none absolute inset-x-0 bottom-24 z-20 flex items-center justify-center px-6 md:px-12"
         >
           <span className="font-mono-tech text-[11px] tracking-[0.22em] text-[#9297a3]">
             {siteConfig.hero.scrollLabel}

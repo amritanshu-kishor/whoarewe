@@ -5,12 +5,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { useTheme } from "@/components/theme/ThemeProvider";
+import { VenomButton } from "@/components/ui/VenomButton";
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const { theme, toggleTheme } = useTheme();
+  const isLight = theme === "light";
 
   useEffect(() => {
     const onScroll = () => {
@@ -72,7 +76,27 @@ export function Navbar() {
           </div>
 
           {/* Right actions */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-3 md:gap-5">
+            <VenomButton
+              label={isLight ? "Dark" : "Light"}
+              ariaLabel={isLight ? "Switch to dark theme" : "Switch to light theme"}
+              onClick={toggleTheme}
+              background="transparent"
+              gooColor={isLight ? "#060609" : "#f0f2f7"}
+              textColor={isLight ? "#ffffff" : "#09090d"}
+              size={34}
+              strands={7}
+              reach={56}
+              cursor="native"
+              autoplay={false}
+              advanced={{
+                shine: isLight ? "#edf0f7" : "#ffffff",
+                rim: isLight ? 100 : 75,
+                glint: isLight ? 100 : 65,
+              }}
+              style={{ width: 136, height: 54 }}
+            />
+
             <Link
               href={resolveHref("#contact")}
               className="hidden text-xs tracking-[0.16em] text-[#9297a3] uppercase transition-colors hover:text-white sm:inline-block"

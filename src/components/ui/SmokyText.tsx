@@ -2,6 +2,7 @@
 
 // Smoky Text — Originkit
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 type Position = "bottomLeft" | "topLeft";
 type AnimationMode = "singleLine" | "multiLine" | "inPlace";
@@ -178,7 +179,7 @@ export function SmokyText({
   text,
   className = "",
   font = {},
-  color = "#f5f6f8",
+  color,
   appearTrigger = "scroll",
   scrollConfig = { position: "top", distance: 88 },
   appearTransition = { type: "tween", ease: "easeOut", duration: 1.5, delay: 0 },
@@ -186,6 +187,8 @@ export function SmokyText({
   position = "bottomLeft",
   animationMode = "multiLine",
 }: SmokyTextProps) {
+  const { theme } = useTheme();
+  const resolvedColor = color ?? (theme === "light" ? "#0c0d12" : "#f5f6f8");
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const prefix = `smt-${reactId}`;
 
@@ -201,9 +204,9 @@ export function SmokyText({
 
   useEffect(() => {
     if (kfEl.current) {
-      kfEl.current.textContent = buildKF(prefix, color, intensity);
+      kfEl.current.textContent = buildKF(prefix, resolvedColor, intensity);
     }
-  }, [prefix, color, intensity]);
+  }, [prefix, resolvedColor, intensity]);
 
   const { groups, totalVisible } = useMemo(() => buildGroups(text), [text]);
   const transitionKey = JSON.stringify(appearTransition);
@@ -347,7 +350,7 @@ export function SmokyText({
     return clear;
   }, [
     text,
-    color,
+    resolvedColor,
     intensity,
     position,
     animationMode,
@@ -425,7 +428,7 @@ export function SmokyText({
               {group.chars.map((c) => {
                 const base: React.CSSProperties = {
                   display: "inline-block",
-                  textShadow: `0 0 0 ${color}`,
+                  textShadow: `0 0 0 ${resolvedColor}`,
                 };
 
                 if (phase === "hidden") {

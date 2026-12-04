@@ -179,6 +179,8 @@ export const particleVertexShader = /* glsl */ `
 `;
 
 export const particleFragmentShader = /* glsl */ `
+  uniform float uLightMode;
+
   varying float vIridescence;
   varying float vRim;
   varying float vAlpha;
@@ -193,18 +195,23 @@ export const particleFragmentShader = /* glsl */ `
     float core = smoothstep(0.5, 0.02, dist);
     float specular = smoothstep(0.28, 0.0, dist);
 
-    // Silver/white base palette with restrained pearl & ice-blue iridescent rim highlights
+    // Dark-mode silver/white + restrained iridescence
     vec3 silver = vec3(0.86, 0.89, 0.94);
     vec3 iceHighlight = vec3(0.74, 0.86, 0.95);
     vec3 pearlHighlight = vec3(0.95, 0.88, 0.80);
 
     vec3 iriTint = mix(iceHighlight, pearlHighlight, clamp(vIridescence * 0.5 + 0.5, 0.0, 1.0));
-    vec3 color = mix(silver * 0.85, iriTint, vRim * 0.75);
+    vec3 darkModeColor = mix(silver * 0.85, iriTint, vRim * 0.75);
+    darkModeColor = mix(darkModeColor, vec3(1.0, 1.0, 1.0), specular * (0.6 + 0.3 * vMorph));
 
-    // Add bright white specular center
-    color = mix(color, vec3(1.0, 1.0, 1.0), specular * (0.6 + 0.3 * vMorph));
+    // Light-mode obsidian/graphite ink + cool slate highlight
+    vec3 obsidian = vec3(0.05, 0.06, 0.08);
+    vec3 slateRim = vec3(0.24, 0.29, 0.36);
+    vec3 lightModeColor = mix(obsidian, slateRim, vRim * 0.55);
+    lightModeColor = mix(lightModeColor, vec3(0.02, 0.02, 0.03), specular * (0.5 + 0.3 * vMorph));
 
-    float alpha = core * vAlpha * 0.92;
+    vec3 color = mix(darkModeColor, lightModeColor, uLightMode);
+    float alpha = core * vAlpha * mix(0.92, 0.88, uLightMode);
     gl_FragColor = vec4(color, alpha);
   }
 `;

@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/config/site";
 import { SmokyText } from "@/components/ui/SmokyText";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,7 +41,8 @@ export function HeroSection() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [particleCount, setParticleCount] = useState(12000);
   const [isCompactViewport, setIsCompactViewport] = useState(false);
-  const [morphPercent, setMorphPercent] = useState(0);
+  const { theme } = useTheme();
+  const isLightTheme = theme === "light";
 
   useEffect(() => {
     setWebglSupported(detectWebGLSupport());
@@ -88,7 +90,6 @@ export function HeroSection() {
           // word INNOVATION settles before transitioning into Section 02
           const normalizedMorph = Math.min(1, Math.max(0, p / 0.78));
           morphProgressRef.current = normalizedMorph;
-          setMorphPercent(Math.round(normalizedMorph * 100));
 
           if (headlineLayerRef.current) {
             const fadeOut = Math.max(0, 1 - p * 3.2);
@@ -149,6 +150,7 @@ export function HeroSection() {
               particleCount={particleCount}
               isCompactViewport={isCompactViewport}
               reducedMotion={reducedMotion}
+              isLightTheme={isLightTheme}
               onContextError={() => setWebglSupported(false)}
             />
           ) : (

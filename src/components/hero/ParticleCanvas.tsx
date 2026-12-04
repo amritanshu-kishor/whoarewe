@@ -13,6 +13,7 @@ interface ParticleFieldProps {
   particleCount: number;
   isCompactViewport: boolean;
   reducedMotion: boolean;
+  isLightTheme: boolean;
 }
 
 function ParticleField({
@@ -22,8 +23,9 @@ function ParticleField({
   particleCount,
   isCompactViewport,
   reducedMotion,
+  isLightTheme,
 }: ParticleFieldProps) {
-  const { gl, viewport } = useThree();
+  const { gl, scene, viewport } = useThree();
   const pointsRef = useRef<THREE.Points>(null);
   const materialRef = useRef<THREE.ShaderMaterial>(null);
   const appearProgressRef = useRef(reducedMotion ? 1.0 : 0.0);
@@ -60,6 +62,7 @@ function ParticleField({
       uPointScale: { value: isCompactViewport ? 4.8 : 5.6 },
       uPointer: { value: new THREE.Vector3(0, 0, 0) },
       uPointerActive: { value: 0 },
+      uLightMode: { value: isLightTheme ? 1.0 : 0.0 },
       uSphereCenter: {
         value: new THREE.Vector3(isCompactViewport ? 0 : 1.65, isCompactViewport ? -0.25 : 0, 0),
       },
@@ -69,16 +72,20 @@ function ParticleField({
   );
 
   useEffect(() => {
+    scene.background = new THREE.Color(isLightTheme ? "#fafafa" : "#030305");
     const mat = materialRef.current;
     if (!mat) return;
     mat.uniforms.uPixelRatio.value = Math.min(gl.getPixelRatio(), 2);
     mat.uniforms.uPointScale.value = isCompactViewport ? 4.8 : 5.6;
+    mat.uniforms.uLightMode.value = isLightTheme ? 1.0 : 0.0;
+    mat.blending = isLightTheme ? THREE.NormalBlending : THREE.AdditiveBlending;
+    mat.needsUpdate = true;
     mat.uniforms.uSphereCenter.value.set(
       isCompactViewport ? 0 : 1.65,
       isCompactViewport ? -0.25 : 0,
       0
     );
-  }, [gl, isCompactViewport, geometry]);
+  }, [gl, scene, isCompactViewport, isLightTheme, geometry]);
 
   useFrame((_, delta) => {
     const mat = materialRef.current;
@@ -141,6 +148,7 @@ interface ParticleCanvasProps {
   particleCount: number;
   isCompactViewport: boolean;
   reducedMotion: boolean;
+  isLightTheme: boolean;
   onContextError: () => void;
 }
 
@@ -151,6 +159,7 @@ export function ParticleCanvas({
   particleCount,
   isCompactViewport,
   reducedMotion,
+  isLightTheme,
   onContextError,
 }: ParticleCanvasProps) {
   return (
@@ -164,7 +173,7 @@ export function ParticleCanvas({
         powerPreference: "high-performance",
       }}
       onCreated={({ gl, scene }) => {
-        scene.background = new THREE.Color("#030305");
+        scene.background = new THREE.Color(isLightTheme ? "#fafafa" : "#030305");
         gl.domElement.addEventListener("webglcontextlost", (e) => {
           e.preventDefault();
           onContextError();
@@ -179,6 +188,7 @@ export function ParticleCanvas({
         particleCount={particleCount}
         isCompactViewport={isCompactViewport}
         reducedMotion={reducedMotion}
+        isLightTheme={isLightTheme}
       />
     </Canvas>
   );

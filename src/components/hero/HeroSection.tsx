@@ -32,7 +32,6 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const headlineLayerRef = useRef<HTMLDivElement>(null);
   const morphLabelRef = useRef<HTMLDivElement>(null);
-  const scrollHintRef = useRef<HTMLDivElement>(null);
 
   const morphProgressRef = useRef(0);
   const pointerRef = useRef({ x: 0, y: 0, active: 0 });
@@ -100,10 +99,6 @@ export function HeroSection() {
           if (morphLabelRef.current) {
             const reveal = Math.max(0, Math.min(1, (p - 0.55) / 0.25));
             morphLabelRef.current.style.opacity = String(reveal);
-          }
-
-          if (scrollHintRef.current) {
-            scrollHintRef.current.style.opacity = String(Math.max(0, 1 - p * 5));
           }
         },
       });
@@ -199,16 +194,6 @@ export function HeroSection() {
           <p className="max-w-md text-xs text-[#9297a3]">
             Intelligence, architecture, and execution unified into a single engineering practice.
           </p>
-        </div>
-
-        {/* Bottom Scroll Indicator */}
-        <div
-          ref={scrollHintRef}
-          className="pointer-events-none absolute inset-x-0 bottom-24 z-20 flex items-center justify-center px-6 md:px-12"
-        >
-          <span className="font-mono-tech text-[11px] tracking-[0.22em] text-[#9297a3]">
-            {siteConfig.hero.scrollLabel}
-          </span>
         </div>
       </div>
     </section>

@@ -167,11 +167,56 @@ export function Dock(props: DockProps) {
   const c = { ...DEFAULT_COLORS, ...colors };
 
   const [hover, setHover] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState(false);
   const [internalActive, setInternalActive] = useState(0);
   const active = activeIndex ?? internalActive;
   const [still, setStill] = useState(false);
+  const collapseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const expandTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => setStill(!!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches), []);
   useEffect(() => setInternalActive((a) => Math.min(a, Math.max(0, list.length - 1))), [list.length]);
+  useEffect(
+    () => () => {
+      if (collapseTimer.current) clearTimeout(collapseTimer.current);
+      if (expandTimer.current) clearTimeout(expandTimer.current);
+    },
+    []
+  );
+
+  const openDock = (immediate = false) => {
+    if (collapseTimer.current) {
+      clearTimeout(collapseTimer.current);
+      collapseTimer.current = null;
+    }
+    if (immediate) {
+      if (expandTimer.current) {
+        clearTimeout(expandTimer.current);
+        expandTimer.current = null;
+      }
+      setExpanded(true);
+      return;
+    }
+    if (!expanded && !expandTimer.current) {
+      expandTimer.current = setTimeout(() => {
+        expandTimer.current = null;
+        setExpanded(true);
+      }, 140);
+    }
+  };
+
+  const scheduleCollapse = () => {
+    if (expandTimer.current) {
+      clearTimeout(expandTimer.current);
+      expandTimer.current = null;
+    }
+    if (collapseTimer.current) clearTimeout(collapseTimer.current);
+    collapseTimer.current = setTimeout(() => {
+      setExpanded(false);
+      to(null);
+    }, 280);
+  };
+
+  const activeItem = list[active] ?? list[0];
 
   const bar = useRef<HTMLElement | null>(null);
   const down = useRef(false);
@@ -236,13 +281,25 @@ export function Dock(props: DockProps) {
       >
         <style>{`
 .gdock-item:focus-visible { outline: none; box-shadow: 0 0 0 2px ${c.iconActive}; }
-.gdock-tip[data-ready] { transition: transform .22s cubic-bezier(.3,.7,.3,1), width .22s cubic-bezier(.3,.7,.3,1), opacity .15s ease; }
-@media (prefers-reduced-motion: reduce) { .gdock-tip[data-ready] { transition: opacity .15s ease; } }
+.gdock-tip[data-ready] { transition: transform .3s cubic-bezier(.22,1,.36,1), width .3s cubic-bezier(.22,1,.36,1), opacity .2s ease; }
+.gdock-shell { transition: max-width .55s cubic-bezier(.22,1,.36,1), padding .45s cubic-bezier(.22,1,.36,1), height .45s cubic-bezier(.22,1,.36,1), box-shadow .4s ease; }
+@media (prefers-reduced-motion: reduce) { .gdock-tip[data-ready] { transition: opacity .15s ease; } .gdock-shell { transition: none; } }
 `}</style>
         <nav
           aria-label="Section navigation dock"
           ref={bar}
+          onMouseEnter={() => openDock(false)}
+          onMouseLeave={() => {
+            if (!down.current) scheduleCollapse();
+          }}
+          onFocus={() => openDock(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              scheduleCollapse();
+            }
+          }}
           onPointerDownCapture={(e) => {
+            openDock(true);
             down.current = true;
             chose.current = false;
             to(at(e.clientX));
@@ -254,6 +311,7 @@ export function Dock(props: DockProps) {
               if (i !== null) {
                 chose.current = true;
                 choose(i);
+                scheduleCollapse();
               }
             }
             down.current = false;
@@ -264,108 +322,161 @@ export function Dock(props: DockProps) {
             to(null);
           }}
           onPointerLeave={() => {
-            if (!down.current) to(null);
+            if (!down.current) {
+              to(null);
+              scheduleCollapse();
+            }
           }}
+          className="gdock-shell"
           style={{
             position: "relative",
             display: "flex",
-            gap: GAP,
-            padding: PAD,
-            borderRadius: ITEM / 2 + PAD,
+            alignItems: "center",
+            gap: expanded ? GAP : 0,
+            padding: expanded ? PAD : "5px 14px",
+            height: expanded ? ITEM + PAD * 2 : 36,
+            maxWidth: expanded ? list.length * (ITEM + GAP) + PAD * 2 + 12 : 168,
+            borderRadius: 9999,
             background: c.bar,
             border: `1px solid ${c.border}`,
-            boxShadow: `0 10px 30px -12px ${c.shadow}`,
-            backdropFilter: "blur(18px) saturate(1.4)",
-            WebkitBackdropFilter: "blur(18px) saturate(1.4)",
+            boxShadow: `0 10px 30px -12px ${c.shadow}, inset 0 1px 0 rgba(255,255,255,0.18)`,
+            backdropFilter: "blur(22px) saturate(1.6)",
+            WebkitBackdropFilter: "blur(22px) saturate(1.6)",
             touchAction: "pan-y",
           }}
         >
-          {list.map((item, i) => {
-            const f = near(i);
-            const grow = 1 + (magnify - 1) * f;
-            const on = active === i;
-            return (
-              <button
-                key={item.label + i}
-                type="button"
-                className="gdock-item"
-                aria-label={item.label}
-                aria-current={on ? "page" : undefined}
-                onClick={() => {
-                  if (chose.current) return;
-                  choose(i);
-                }}
-                onFocus={() => to(i)}
-                onBlur={() => to(null)}
-                onPointerDown={(e) => e.stopPropagation()}
+          {!expanded && activeItem ? (
+            <button
+              type="button"
+              onClick={() => openDock(true)}
+              aria-label={`Open navigation dock (${activeItem.label})`}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                border: 0,
+                padding: 0,
+                margin: 0,
+                background: "transparent",
+                color: c.iconActive,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              <svg
+                width={14}
+                height={14}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+              >
+                {PATHS[activeItem.icon] || PATHS.home}
+              </svg>
+              <span
                 style={{
-                  position: "relative",
-                  width: ITEM,
-                  height: ITEM,
-                  padding: 0,
-                  border: 0,
-                  borderRadius: ITEM / 2,
-                  background: "transparent",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                  color: on || f > 0.5 ? c.iconActive : c.icon,
-                  transition: "color .15s",
+                  fontFamily: font.fontFamily ? `${font.fontFamily}, ${SYSTEM_SANS}` : SYSTEM_SANS,
+                  fontSize: 12,
+                  fontWeight: 500,
+                  letterSpacing: "0.01em",
                 }}
               >
-                <span
-                  style={{
-                    display: "block",
-                    width: GLYPH,
-                    height: GLYPH,
-                    transform: `translateY(${(-lift * f).toFixed(2)}px) scale(${grow.toFixed(3)})`,
-                    transformOrigin: "50% 100%",
-                    transition: still ? "none" : "transform .14s cubic-bezier(.3,.7,.4,1)",
-                  }}
-                >
-                  <svg
-                    width={GLYPH}
-                    height={GLYPH}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.8}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden
+                {activeItem.label}
+              </span>
+            </button>
+          ) : (
+            <>
+              {list.map((item, i) => {
+                const f = near(i);
+                const grow = 1 + (magnify - 1) * f;
+                const on = active === i;
+                return (
+                  <button
+                    key={item.label + i}
+                    type="button"
+                    className="gdock-item"
+                    aria-label={item.label}
+                    aria-current={on ? "page" : undefined}
+                    onClick={() => {
+                      if (chose.current) return;
+                      choose(i);
+                    }}
+                    onFocus={() => to(i)}
+                    onBlur={() => to(null)}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    style={{
+                      position: "relative",
+                      width: ITEM,
+                      height: ITEM,
+                      padding: 0,
+                      border: 0,
+                      borderRadius: ITEM / 2,
+                      background: "transparent",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      cursor: "pointer",
+                      color: on || f > 0.5 ? c.iconActive : c.icon,
+                      transition: "color .15s",
+                    }}
                   >
-                    {PATHS[item.icon] || PATHS.home}
-                  </svg>
-                </span>
-                <span
-                  aria-hidden
-                  style={{
-                    position: "absolute",
-                    left: "50%",
-                    bottom: 3,
-                    width: 4,
-                    height: 4,
-                    marginLeft: -2,
-                    borderRadius: 2,
-                    background: c.dot,
-                    opacity: on ? 1 : 0,
-                    transform: `scale(${on ? 1 : 0.4})`,
-                    transition: "opacity .2s, transform .2s",
-                  }}
+                    <span
+                      style={{
+                        display: "block",
+                        width: GLYPH,
+                        height: GLYPH,
+                        transform: `translateY(${(-lift * f).toFixed(2)}px) scale(${grow.toFixed(3)})`,
+                        transformOrigin: "50% 100%",
+                        transition: still ? "none" : "transform .24s cubic-bezier(.22,1,.36,1)",
+                      }}
+                    >
+                      <svg
+                        width={GLYPH}
+                        height={GLYPH}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={1.8}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden
+                      >
+                        {PATHS[item.icon] || PATHS.home}
+                      </svg>
+                    </span>
+                    <span
+                      aria-hidden
+                      style={{
+                        position: "absolute",
+                        left: "50%",
+                        bottom: 3,
+                        width: 4,
+                        height: 4,
+                        marginLeft: -2,
+                        borderRadius: 2,
+                        background: c.dot,
+                        opacity: on ? 1 : 0,
+                        transform: `scale(${on ? 1 : 0.4})`,
+                        transition: "opacity .2s, transform .2s",
+                      }}
+                    />
+                  </button>
+                );
+              })}
+              {labels && (
+                <DockTip
+                  bar={bar}
+                  at={hover}
+                  words={list.map((x) => x.label)}
+                  fill={c.label}
+                  ink={c.labelText}
+                  font={{ ...DEFAULT_FONT, ...font }}
                 />
-              </button>
-            );
-          })}
-          {labels && (
-            <DockTip
-              bar={bar}
-              at={hover}
-              words={list.map((x) => x.label)}
-              fill={c.label}
-              ink={c.labelText}
-              font={{ ...DEFAULT_FONT, ...font }}
-            />
+              )}
+            </>
           )}
         </nav>
       </div>

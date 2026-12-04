@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { ProjectRecord } from "@/data/projects";
+import { SmokyText } from "@/components/ui/SmokyText";
 
 interface ProjectStoryViewProps {
   project: ProjectRecord;
@@ -61,16 +62,21 @@ export function ProjectStoryView({ project, nextProject }: ProjectStoryViewProps
             ) : null}
           </div>
 
-          <h1
-            className={`font-display mt-6 font-extrabold tracking-tight text-white ${
-              isPrism
-                ? "text-4xl sm:text-6xl lg:text-7xl"
-                : isCircuit
-                  ? "max-w-4xl text-4xl sm:text-5xl lg:text-6xl"
-                  : "max-w-5xl text-4xl uppercase sm:text-6xl"
-            }`}
-          >
-            {project.name}
+          <h1 className="mt-6">
+            <SmokyText
+              text={project.name}
+              appearTrigger="default"
+              animationMode="multiLine"
+              intensity={6}
+              appearTransition={{ type: "tween", ease: "easeOut", duration: 1.3, delay: 0.05 }}
+              className={`font-display block font-extrabold tracking-tight ${
+                isPrism
+                  ? "text-4xl sm:text-6xl lg:text-7xl"
+                  : isCircuit
+                    ? "max-w-4xl text-4xl sm:text-5xl lg:text-6xl"
+                    : "max-w-5xl text-4xl uppercase sm:text-6xl"
+              }`}
+            />
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#9297a3] md:text-lg">

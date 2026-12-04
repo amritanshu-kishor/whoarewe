@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/config/site";
+import { SmokyText } from "@/components/ui/SmokyText";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -171,8 +172,15 @@ export function HeroSection() {
             <p className="font-mono-tech mb-5 text-[11px] uppercase tracking-[0.24em] text-[#9297a3]">
               {siteConfig.tagline}
             </p>
-            <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.94] tracking-[-0.03em] text-white mix-blend-difference sm:text-6xl lg:text-[5.25rem]">
-              {siteConfig.hero.headline}
+            <h1 className="mix-blend-difference">
+              <SmokyText
+                text={siteConfig.hero.headline}
+                appearTrigger="default"
+                animationMode="multiLine"
+                intensity={7}
+                appearTransition={{ type: "tween", ease: "easeOut", duration: 1.4, delay: 0.05 }}
+                className="font-display block text-4xl font-extrabold uppercase leading-[0.94] tracking-[-0.03em] sm:text-6xl lg:text-[5.25rem]"
+              />
             </h1>
             <p className="mt-6 max-w-lg text-sm leading-relaxed text-[#9297a3] md:text-base">
               {siteConfig.hero.supporting}

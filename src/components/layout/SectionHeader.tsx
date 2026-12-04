@@ -1,3 +1,5 @@
+import { SmokyText } from "@/components/ui/SmokyText";
+
 interface SectionHeaderProps {
   eyebrow: string;
   title: string;
@@ -23,8 +25,15 @@ export function SectionHeader({
         <p className="font-mono-tech text-xs text-[#9297a3]">
           {eyebrow}
         </p>
-        <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          {title}
+        <h2 className="mt-3">
+          <SmokyText
+            text={title}
+            appearTrigger="scroll"
+            animationMode="multiLine"
+            intensity={6}
+            appearTransition={{ type: "tween", ease: "easeOut", duration: 1.3, delay: 0 }}
+            className="font-display block text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
+          />
         </h2>
       </div>
       {subtitle ? (

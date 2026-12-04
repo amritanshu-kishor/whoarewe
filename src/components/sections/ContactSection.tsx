@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { SmokyText } from "@/components/ui/SmokyText";
 
 interface FormState {
   name: string;
@@ -77,9 +78,16 @@ export function ContactSection() {
               </p>
               <h2
                 id="contact-heading"
-                className="font-display mt-5 text-4xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl"
+                className="mt-5"
               >
-                {siteConfig.contact.headline}
+                <SmokyText
+                  text={siteConfig.contact.headline}
+                  appearTrigger="scroll"
+                  animationMode="multiLine"
+                  intensity={6}
+                  appearTransition={{ type: "tween", ease: "easeOut", duration: 1.35, delay: 0 }}
+                  className="font-display block text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl"
+                />
               </h2>
               <p className="mt-6 max-w-md text-sm leading-relaxed text-[#9297a3] md:text-base">
                 {siteConfig.contact.subtext}

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/config/site";
+import { SmokyText } from "@/components/ui/SmokyText";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,9 +52,16 @@ export function AboutSection() {
             </p>
             <h2
               id="about-heading"
-              className="about-reveal font-display mt-4 text-3xl font-bold leading-[1.06] tracking-tight text-white sm:text-4xl lg:text-5xl"
+              className="about-reveal mt-4"
             >
-              {siteConfig.about.lead}
+              <SmokyText
+                text={siteConfig.about.lead}
+                appearTrigger="scroll"
+                animationMode="multiLine"
+                intensity={6}
+                appearTransition={{ type: "tween", ease: "easeOut", duration: 1.35, delay: 0 }}
+                className="font-display block text-3xl font-bold leading-[1.06] tracking-tight sm:text-4xl lg:text-5xl"
+              />
             </h2>
             <div className="about-reveal mt-8 h-px w-20 bg-gradient-to-r from-white/50 to-transparent" />
           </div>

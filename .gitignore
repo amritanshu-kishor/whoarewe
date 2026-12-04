@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Next.js build output & cache
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env*.local
+
+# Reference media (not required at runtime)
+references/
+
+# OS files
+.DS_Store
+Thumbs.db
